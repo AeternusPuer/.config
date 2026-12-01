@@ -7,10 +7,11 @@ require("workspaces")
 
 
 hl.env("GDK_BACKEND", "wayland")
+
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("SDL_VIDEODRIVER", "wayland")
 hl.env("CLUTTER_BACKEND", "wayland")
-hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+--hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 -----------------------
 ----- PERMISSIONS -----

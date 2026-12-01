@@ -17,6 +17,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar -c ~/.config/waybar/config/HDMI-A-1.jsonc -s ~/.config/waybar/styles/HDMI-A-1.css")
     hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd("/usr/lib/xdg-desktop-portal")
+    hl.exec_cmd("xwaylandvideobridge")
 end)
 ----POWEROFF---
 hl.on("hyprland.shutdown", function()
@@ -27,7 +28,8 @@ local exceptions = {
     classes = { steam = true,
                 vlc = true, 
                 obs = true,
-                ["org.kde.kdenlive"] = true,},
+                ["org.kde.kdenlive"] = true,
+                Audacity = true},
     title_patterns = { "^Save", "Dialog" },
     content_types = { game = true },
 }
@@ -55,6 +57,16 @@ hl.on("window.open", function(win)
     local center_y = win.at.y + win.size.y / 2
     hl.dispatch(hl.dsp.cursor.move({ x = center_x, y = center_y }))
 end)
+-- Скрытие служебного окна моста
+hl.window_rule({
+    match = { class = "^(xwaylandvideobridge)$" },
+    no_initial_focus = true,
+    no_focus = true,
+    no_anim = true,
+    no_blur = true,
+    max_size = "1 1",
+    opacity = "0.0",
+})
 
 -- Kitty
 hl.window_rule({
