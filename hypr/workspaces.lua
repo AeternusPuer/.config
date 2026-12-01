@@ -3,9 +3,7 @@ hl.on("window.destroy", function(w)
     if w.class and (w.class:lower() == "wofi" or w.class:lower() == "rofi") then
         return
     end
-
     local ws = hl.get_active_workspace()
-
     -- Проверяем, что рабочее пространство существует и опустело
     if ws and ws.is_empty then
         local target
